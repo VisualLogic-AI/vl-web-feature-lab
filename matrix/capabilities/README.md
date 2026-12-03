@@ -17,3 +17,5 @@
 ```
 
 把每个参数作为独立的 argv 值传入，含两个来源的字符串是一个参数。图会显式请求局部快照。两个 API 扩展只声明三个 GET 操作。浏览器的来源过滤单独配置，和 API 的 HTTP 方法约束各自生效。任务还需写入工作区的 outputs/vl-platform-dec03 目录。
+
+Discourse 分类页的应用脚本在外部 CDN 上。为走同源 HTML 导航，在该设备另登记浏览器扩展 `vl-discourse-browser`。沿用上表的浏览器程序、工具清单和隔离参数，将 `--allowed-origins` 设为 `https://meta.discourse.org`，并用 `--config` 指向持久目录中的 [discourse-browser.json](discourse-browser.json)。它只在此浏览器上下文关闭 JavaScript。MediaWiki 继续使用原浏览器扩展。

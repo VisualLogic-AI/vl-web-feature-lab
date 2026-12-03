@@ -86,7 +86,7 @@
         "workspace": "read"
       },
       "in": {
-        "server": "vl-platform-browser",
+        "server": "vl-discourse-browser",
         "action": "call_tool",
         "tool": "browser_navigate",
         "arguments": {
@@ -108,7 +108,7 @@
         "workspace": "read"
       },
       "in": {
-        "server": "vl-platform-browser",
+        "server": "vl-discourse-browser",
         "action": "call_tool",
         "tool": "browser_snapshot",
         "arguments": {
@@ -130,7 +130,7 @@
         "workspace": "read"
       },
       "in": {
-        "server": "vl-platform-browser",
+        "server": "vl-discourse-browser",
         "action": "call_tool",
         "tool": "browser_click",
         "arguments": {
@@ -153,7 +153,7 @@
         "workspace": "read"
       },
       "in": {
-        "server": "vl-platform-browser",
+        "server": "vl-discourse-browser",
         "action": "call_tool",
         "tool": "browser_snapshot",
         "arguments": {
