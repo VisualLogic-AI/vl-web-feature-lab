@@ -1,0 +1,90 @@
+{
+  "facts": {
+    "artifactHash": "578558c57650b16cad980c30203166fa46a6546da659536e2a8e913dd5f4e569",
+    "limits": "单次公开界面观察。无法由此确定后台实现或因果机制。",
+    "observation": {
+      "after": "https://docs.python.org/3.14/search.html?q=zipfile",
+      "afterTitle": "Search — Python 3.14.10 documentation",
+      "before": "https://docs.python.org/3.14/tutorial/appetite.html",
+      "beforeTitle": "1. Whetting Your Appetite — Python 3.14.10 documentation",
+      "matchingLinks": [
+        {
+          "href": "https://docs.python.org/3.14/library/zipfile.html#module-zipfile",
+          "rel": "",
+          "text": "zipfile"
+        },
+        {
+          "href": "https://docs.python.org/3.14/library/zipfile.html#zipfile.ZipFile",
+          "rel": "",
+          "text": "zipfile.ZipFile"
+        }
+      ],
+      "newLinkCount": 4,
+      "novelLinks": [
+        {
+          "href": "https://docs.python.org/3.14/search.html?q=zipfile",
+          "rel": "",
+          "text": "Search"
+        },
+        {
+          "href": "https://docs.python.org/3.14/library/zipfile.html#module-zipfile",
+          "rel": "",
+          "text": "zipfile"
+        },
+        {
+          "href": "https://docs.python.org/3.14/library/zipfile.html#zipfile.ZipFile",
+          "rel": "",
+          "text": "zipfile.ZipFile"
+        },
+        {
+          "href": "https://docs.python.org/3.14/search.html?q=zipfile",
+          "rel": "",
+          "text": "Search"
+        }
+      ],
+      "queryVisible": true,
+      "returned": true,
+      "visibleLinksAfter": 17,
+      "visibleLinksBefore": 26
+    },
+    "observedAt": "2026-12-03T11:34:23.772Z",
+    "oracle": "观察到了预期落点或关键词，并验证了相应的内容变化或回退。",
+    "plan": {
+      "form": {
+        "action": "https://docs.python.org/3.14/search.html",
+        "name": "q"
+      },
+      "kind": "search",
+      "query": "zipfile",
+      "steps": [
+        "记录搜索表单与基线",
+        "在可见搜索框输入关键词并提交",
+        "检查结果中的关键词与页面变化"
+      ]
+    },
+    "question": "搜索“zipfile”，能找到对应的模块文档吗？"
+  },
+  "input": {
+    "feature": "搜索“zipfile”，能找到对应的模块文档吗？",
+    "receipts": {},
+    "skill": "reverse-engineer-anything",
+    "url": "https://docs.python.org/3.14/tutorial/appetite.html"
+  },
+  "result": {
+    "status": "observed"
+  },
+  "trace": [
+    "Branch_Skill",
+    "Service_Discover",
+    "Service_Plan",
+    "Service_Observe",
+    "Service_Compare",
+    "Check_InvestigateArtifact",
+    "Check_InvestigateScope",
+    "Check_InvestigateObserved",
+    "Check_InvestigateOracle",
+    "Check_InvestigateLimits",
+    "Set_Verified",
+    "Stop_End"
+  ]
+}

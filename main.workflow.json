@@ -1,0 +1,630 @@
+{
+  "version": "4.1",
+  "name": "WebFeatureLab",
+  "registry": {
+    "params": [
+      "skill(STRING)",
+      "receipts(OBJECT)",
+      "url(STRING)",
+      "feature(STRING)"
+    ],
+    "vars": [
+      "$facts(OBJECT)",
+      "$result(OBJECT)"
+    ]
+  },
+  "steps": [
+    {
+      "id": "Branch_Skill",
+      "cases": [
+        [
+          "=skill == \"reverse-engineer-anything\"",
+          "Service_Discover"
+        ],
+        [
+          "=skill == \"rea-analysis-optimization\"",
+          "Check_OptimizeBaseline"
+        ],
+        [
+          "=skill == \"rea-bug-fix\"",
+          "Check_RepairReproduce"
+        ],
+        [
+          "=skill == \"rea-changelog-update\"",
+          "Check_ReleaseNotesRange"
+        ],
+        [
+          "=skill == \"rea-ci-tests-audit\"",
+          "Check_AuditExecuted"
+        ],
+        [
+          "=skill == \"rea-tool-design\"",
+          "Check_DesignBoundary"
+        ]
+      ],
+      "default": "Set_Unknown"
+    },
+    {
+      "id": "Service_Discover",
+      "serviceId": "Discover",
+      "in": {
+        "url": "=url",
+        "feature": "=feature"
+      },
+      "out": {
+        "$facts": "=_result"
+      },
+      "next": "Service_Plan"
+    },
+    {
+      "id": "Service_Plan",
+      "serviceId": "Plan",
+      "in": {
+        "url": "=url",
+        "feature": "=feature",
+        "previous": "=$facts"
+      },
+      "out": {
+        "$facts": "=_result"
+      },
+      "next": "Service_Observe"
+    },
+    {
+      "id": "Service_Observe",
+      "serviceId": "Observe",
+      "in": {
+        "url": "=url",
+        "feature": "=feature",
+        "previous": "=$facts"
+      },
+      "out": {
+        "$facts": "=_result"
+      },
+      "next": "Service_Compare"
+    },
+    {
+      "id": "Service_Compare",
+      "serviceId": "Compare",
+      "in": {
+        "url": "=url",
+        "feature": "=feature",
+        "previous": "=$facts"
+      },
+      "out": {
+        "$facts": "=_result"
+      },
+      "next": "Check_InvestigateArtifact"
+    },
+    {
+      "id": "Check_InvestigateArtifact",
+      "meta": {
+        "title": "固定样本与版本"
+      },
+      "condition": "=$facts.artifactHash != null && $facts.artifactHash != \"\"",
+      "if_true": "Check_InvestigateScope",
+      "if_false": "Set_MissingInvestigateArtifact"
+    },
+    {
+      "id": "Set_MissingInvestigateArtifact",
+      "target": "$result",
+      "value": {
+        "status": "incomplete",
+        "field": "artifactHash"
+      },
+      "next": "Stop_End"
+    },
+    {
+      "id": "Check_InvestigateScope",
+      "meta": {
+        "title": "限定观察问题"
+      },
+      "condition": "=$facts.question != null && $facts.question != \"\"",
+      "if_true": "Check_InvestigateObserved",
+      "if_false": "Set_MissingInvestigateScope"
+    },
+    {
+      "id": "Set_MissingInvestigateScope",
+      "target": "$result",
+      "value": {
+        "status": "incomplete",
+        "field": "question"
+      },
+      "next": "Stop_End"
+    },
+    {
+      "id": "Check_InvestigateObserved",
+      "meta": {
+        "title": "记录用户操作与可见状态"
+      },
+      "condition": "=$facts.observation != null && $facts.observation != \"\"",
+      "if_true": "Check_InvestigateOracle",
+      "if_false": "Set_MissingInvestigateObserved"
+    },
+    {
+      "id": "Set_MissingInvestigateObserved",
+      "target": "$result",
+      "value": {
+        "status": "incomplete",
+        "field": "observation"
+      },
+      "next": "Stop_End"
+    },
+    {
+      "id": "Check_InvestigateOracle",
+      "meta": {
+        "title": "用独立观察核对结论"
+      },
+      "condition": "=$facts.oracle != null && $facts.oracle != \"\"",
+      "if_true": "Check_InvestigateLimits",
+      "if_false": "Set_MissingInvestigateOracle"
+    },
+    {
+      "id": "Set_MissingInvestigateOracle",
+      "target": "$result",
+      "value": {
+        "status": "incomplete",
+        "field": "oracle"
+      },
+      "next": "Stop_End"
+    },
+    {
+      "id": "Check_InvestigateLimits",
+      "meta": {
+        "title": "保留结论的适用范围"
+      },
+      "condition": "=$facts.limits != null && $facts.limits != \"\"",
+      "if_true": "Set_Verified",
+      "if_false": "Set_MissingInvestigateLimits"
+    },
+    {
+      "id": "Set_MissingInvestigateLimits",
+      "target": "$result",
+      "value": {
+        "status": "incomplete",
+        "field": "limits"
+      },
+      "next": "Stop_End"
+    },
+    {
+      "id": "Check_OptimizeBaseline",
+      "meta": {
+        "title": "固定任务、输入和正确性基线"
+      },
+      "condition": "=receipts.baseline != null && receipts.baseline != \"\"",
+      "if_true": "Check_OptimizeProfile",
+      "if_false": "Set_MissingOptimizeBaseline"
+    },
+    {
+      "id": "Set_MissingOptimizeBaseline",
+      "target": "$result",
+      "value": {
+        "status": "incomplete",
+        "field": "baseline"
+      },
+      "next": "Stop_End"
+    },
+    {
+      "id": "Check_OptimizeProfile",
+      "meta": {
+        "title": "定位最早的多余工作"
+      },
+      "condition": "=receipts.profile != null && receipts.profile != \"\"",
+      "if_true": "Check_OptimizeLifetime",
+      "if_false": "Set_MissingOptimizeProfile"
+    },
+    {
+      "id": "Set_MissingOptimizeProfile",
+      "target": "$result",
+      "value": {
+        "status": "incomplete",
+        "field": "profile"
+      },
+      "next": "Stop_End"
+    },
+    {
+      "id": "Check_OptimizeLifetime",
+      "meta": {
+        "title": "限定缓存键、失效条件和复用范围"
+      },
+      "condition": "=receipts.reuseScope != null && receipts.reuseScope != \"\"",
+      "if_true": "Check_OptimizeParity",
+      "if_false": "Set_MissingOptimizeLifetime"
+    },
+    {
+      "id": "Set_MissingOptimizeLifetime",
+      "target": "$result",
+      "value": {
+        "status": "incomplete",
+        "field": "reuseScope"
+      },
+      "next": "Stop_End"
+    },
+    {
+      "id": "Check_OptimizeParity",
+      "meta": {
+        "title": "对照相同任务的结果和证据"
+      },
+      "condition": "=receipts.parity != null && receipts.parity != \"\"",
+      "if_true": "Check_OptimizeMeasure",
+      "if_false": "Set_MissingOptimizeParity"
+    },
+    {
+      "id": "Set_MissingOptimizeParity",
+      "target": "$result",
+      "value": {
+        "status": "incomplete",
+        "field": "parity"
+      },
+      "next": "Stop_End"
+    },
+    {
+      "id": "Check_OptimizeMeasure",
+      "meta": {
+        "title": "比较完整任务的时延、CPU、内存及上下文"
+      },
+      "condition": "=receipts.measurement != null && receipts.measurement != \"\"",
+      "if_true": "Set_Review",
+      "if_false": "Set_MissingOptimizeMeasure"
+    },
+    {
+      "id": "Set_MissingOptimizeMeasure",
+      "target": "$result",
+      "value": {
+        "status": "incomplete",
+        "field": "measurement"
+      },
+      "next": "Stop_End"
+    },
+    {
+      "id": "Check_RepairReproduce",
+      "meta": {
+        "title": "固定可复现的失败"
+      },
+      "condition": "=receipts.reproduction != null && receipts.reproduction != \"\"",
+      "if_true": "Check_RepairOwner",
+      "if_false": "Set_MissingRepairReproduce"
+    },
+    {
+      "id": "Set_MissingRepairReproduce",
+      "target": "$result",
+      "value": {
+        "status": "incomplete",
+        "field": "reproduction"
+      },
+      "next": "Stop_End"
+    },
+    {
+      "id": "Check_RepairOwner",
+      "meta": {
+        "title": "定位承担契约的模块"
+      },
+      "condition": "=receipts.owner != null && receipts.owner != \"\"",
+      "if_true": "Check_RepairSiblings",
+      "if_false": "Set_MissingRepairOwner"
+    },
+    {
+      "id": "Set_MissingRepairOwner",
+      "target": "$result",
+      "value": {
+        "status": "incomplete",
+        "field": "owner"
+      },
+      "next": "Stop_End"
+    },
+    {
+      "id": "Check_RepairSiblings",
+      "meta": {
+        "title": "检查相邻路径"
+      },
+      "condition": "=receipts.siblings != null && receipts.siblings != \"\"",
+      "if_true": "Check_RepairRegression",
+      "if_false": "Set_MissingRepairSiblings"
+    },
+    {
+      "id": "Set_MissingRepairSiblings",
+      "target": "$result",
+      "value": {
+        "status": "incomplete",
+        "field": "siblings"
+      },
+      "next": "Stop_End"
+    },
+    {
+      "id": "Check_RepairRegression",
+      "meta": {
+        "title": "独立预期值覆盖修复前后"
+      },
+      "condition": "=receipts.oracle != null && receipts.oracle != \"\"",
+      "if_true": "Check_RepairCleanup",
+      "if_false": "Set_MissingRepairRegression"
+    },
+    {
+      "id": "Set_MissingRepairRegression",
+      "target": "$result",
+      "value": {
+        "status": "incomplete",
+        "field": "oracle"
+      },
+      "next": "Stop_End"
+    },
+    {
+      "id": "Check_RepairCleanup",
+      "meta": {
+        "title": "核对被取代的实现与回归范围"
+      },
+      "condition": "=receipts.cleanup != null && receipts.cleanup != \"\"",
+      "if_true": "Set_Review",
+      "if_false": "Set_MissingRepairCleanup"
+    },
+    {
+      "id": "Set_MissingRepairCleanup",
+      "target": "$result",
+      "value": {
+        "status": "incomplete",
+        "field": "cleanup"
+      },
+      "next": "Stop_End"
+    },
+    {
+      "id": "Check_ReleaseNotesRange",
+      "meta": {
+        "title": "固定起止提交"
+      },
+      "condition": "=receipts.range != null && receipts.range != \"\"",
+      "if_true": "Check_ReleaseNotesInventory",
+      "if_false": "Set_MissingReleaseNotesRange"
+    },
+    {
+      "id": "Set_MissingReleaseNotesRange",
+      "target": "$result",
+      "value": {
+        "status": "incomplete",
+        "field": "range"
+      },
+      "next": "Stop_End"
+    },
+    {
+      "id": "Check_ReleaseNotesInventory",
+      "meta": {
+        "title": "盘点范围内的用户可见改动"
+      },
+      "condition": "=receipts.inventory != null && receipts.inventory != \"\"",
+      "if_true": "Check_ReleaseNotesCredit",
+      "if_false": "Set_MissingReleaseNotesInventory"
+    },
+    {
+      "id": "Set_MissingReleaseNotesInventory",
+      "target": "$result",
+      "value": {
+        "status": "incomplete",
+        "field": "inventory"
+      },
+      "next": "Stop_End"
+    },
+    {
+      "id": "Check_ReleaseNotesCredit",
+      "meta": {
+        "title": "核对贡献归属"
+      },
+      "condition": "=receipts.credits != null && receipts.credits != \"\"",
+      "if_true": "Check_ReleaseNotesSync",
+      "if_false": "Set_MissingReleaseNotesCredit"
+    },
+    {
+      "id": "Set_MissingReleaseNotesCredit",
+      "target": "$result",
+      "value": {
+        "status": "incomplete",
+        "field": "credits"
+      },
+      "next": "Stop_End"
+    },
+    {
+      "id": "Check_ReleaseNotesSync",
+      "meta": {
+        "title": "核对 Release Please 同步结果"
+      },
+      "condition": "=receipts.releasePlease != null && receipts.releasePlease != \"\"",
+      "if_true": "Set_Review",
+      "if_false": "Set_MissingReleaseNotesSync"
+    },
+    {
+      "id": "Set_MissingReleaseNotesSync",
+      "target": "$result",
+      "value": {
+        "status": "incomplete",
+        "field": "releasePlease"
+      },
+      "next": "Stop_End"
+    },
+    {
+      "id": "Check_AuditExecuted",
+      "meta": {
+        "title": "记录真实执行的用例和夹具"
+      },
+      "condition": "=receipts.baseline != null && receipts.baseline != \"\"",
+      "if_true": "Check_AuditProtection",
+      "if_false": "Set_MissingAuditExecuted"
+    },
+    {
+      "id": "Set_MissingAuditExecuted",
+      "target": "$result",
+      "value": {
+        "status": "incomplete",
+        "field": "baseline"
+      },
+      "next": "Stop_End"
+    },
+    {
+      "id": "Check_AuditProtection",
+      "meta": {
+        "title": "用反例验证断言能识别错误"
+      },
+      "condition": "=receipts.negativeControl != null && receipts.negativeControl != \"\"",
+      "if_true": "Check_AuditCost",
+      "if_false": "Set_MissingAuditProtection"
+    },
+    {
+      "id": "Set_MissingAuditProtection",
+      "target": "$result",
+      "value": {
+        "status": "incomplete",
+        "field": "negativeControl"
+      },
+      "next": "Stop_End"
+    },
+    {
+      "id": "Check_AuditCost",
+      "meta": {
+        "title": "测量耗时与覆盖"
+      },
+      "condition": "=receipts.measurement != null && receipts.measurement != \"\"",
+      "if_true": "Check_AuditRerun",
+      "if_false": "Set_MissingAuditCost"
+    },
+    {
+      "id": "Set_MissingAuditCost",
+      "target": "$result",
+      "value": {
+        "status": "incomplete",
+        "field": "measurement"
+      },
+      "next": "Stop_End"
+    },
+    {
+      "id": "Check_AuditRerun",
+      "meta": {
+        "title": "复跑受影响用例并记录残余缺口"
+      },
+      "condition": "=receipts.rerun != null && receipts.rerun != \"\"",
+      "if_true": "Set_Review",
+      "if_false": "Set_MissingAuditRerun"
+    },
+    {
+      "id": "Set_MissingAuditRerun",
+      "target": "$result",
+      "value": {
+        "status": "incomplete",
+        "field": "rerun"
+      },
+      "next": "Stop_End"
+    },
+    {
+      "id": "Check_DesignBoundary",
+      "meta": {
+        "title": "界定用户问题、工具职责与替代方案"
+      },
+      "condition": "=receipts.boundary != null && receipts.boundary != \"\"",
+      "if_true": "Check_DesignContract",
+      "if_false": "Set_MissingDesignBoundary"
+    },
+    {
+      "id": "Set_MissingDesignBoundary",
+      "target": "$result",
+      "value": {
+        "status": "incomplete",
+        "field": "boundary"
+      },
+      "next": "Stop_End"
+    },
+    {
+      "id": "Check_DesignContract",
+      "meta": {
+        "title": "定义输入、输出与证据语义"
+      },
+      "condition": "=receipts.contract != null && receipts.contract != \"\"",
+      "if_true": "Check_DesignDiscovery",
+      "if_false": "Set_MissingDesignContract"
+    },
+    {
+      "id": "Set_MissingDesignContract",
+      "target": "$result",
+      "value": {
+        "status": "incomplete",
+        "field": "contract"
+      },
+      "next": "Stop_End"
+    },
+    {
+      "id": "Check_DesignDiscovery",
+      "meta": {
+        "title": "检查客户端实际看到的契约"
+      },
+      "condition": "=receipts.servedCatalog != null && receipts.servedCatalog != \"\"",
+      "if_true": "Check_DesignPartial",
+      "if_false": "Set_MissingDesignDiscovery"
+    },
+    {
+      "id": "Set_MissingDesignDiscovery",
+      "target": "$result",
+      "value": {
+        "status": "incomplete",
+        "field": "servedCatalog"
+      },
+      "next": "Stop_End"
+    },
+    {
+      "id": "Check_DesignPartial",
+      "meta": {
+        "title": "明确部分结果、恢复和会话边界"
+      },
+      "condition": "=receipts.partial != null && receipts.partial != \"\"",
+      "if_true": "Check_DesignWorkflow",
+      "if_false": "Set_MissingDesignPartial"
+    },
+    {
+      "id": "Set_MissingDesignPartial",
+      "target": "$result",
+      "value": {
+        "status": "incomplete",
+        "field": "partial"
+      },
+      "next": "Stop_End"
+    },
+    {
+      "id": "Check_DesignWorkflow",
+      "meta": {
+        "title": "独立检验用户工作流"
+      },
+      "condition": "=receipts.oracle != null && receipts.oracle != \"\"",
+      "if_true": "Set_Review",
+      "if_false": "Set_MissingDesignWorkflow"
+    },
+    {
+      "id": "Set_MissingDesignWorkflow",
+      "target": "$result",
+      "value": {
+        "status": "incomplete",
+        "field": "oracle"
+      },
+      "next": "Stop_End"
+    },
+    {
+      "id": "Set_Verified",
+      "target": "$result",
+      "value": {
+        "status": "observed"
+      },
+      "next": "Stop_End"
+    },
+    {
+      "id": "Set_Review",
+      "target": "$result",
+      "value": {
+        "status": "receipts_present"
+      },
+      "next": "Stop_End"
+    },
+    {
+      "id": "Set_Unknown",
+      "target": "$result",
+      "value": {
+        "status": "unknown_skill"
+      },
+      "next": "Stop_End"
+    },
+    {
+      "id": "Stop_End"
+    }
+  ]
+}

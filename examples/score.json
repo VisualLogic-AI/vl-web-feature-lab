@@ -1,0 +1,21 @@
+{
+  "reference": "b703b2c5e704341d61e367b9b940b77ed11dded0",
+  "sources": [
+    "https://raw.githubusercontent.com/python/cpython/b703b2c5e704341d61e367b9b940b77ed11dded0/Doc/tutorial/index.rst",
+    "https://raw.githubusercontent.com/python/cpython/b703b2c5e704341d61e367b9b940b77ed11dded0/Doc/tutorial/interpreter.rst",
+    "https://raw.githubusercontent.com/python/cpython/b703b2c5e704341d61e367b9b940b77ed11dded0/Doc/library/zipfile.rst"
+  ],
+  "checks": {
+    "Next chapter matches toctree": true,
+    "Destination title matches chapter source": true,
+    "Search finds the documented zipfile module": true,
+    "Search finds the documented ZipFile class": true
+  },
+  "agreement": 1.0,
+  "taskCoverage": 0.6666666666666666,
+  "taskStatuses": [
+    "observed",
+    "observed",
+    "incomplete"
+  ]
+}

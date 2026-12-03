@@ -1,0 +1,14 @@
+{
+  "name": "vl-web-feature-lab",
+  "version": "1.0.0",
+  "description": "Browser test adapter for public website behavior",
+  "directories": {
+    "example": "examples"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "private": "true",
+  "dependencies": {
+    "playwright-core": "1.65.2"
+  }
+}
