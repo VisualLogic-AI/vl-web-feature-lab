@@ -1,0 +1,36 @@
+{
+  "facts": {
+    "artifactHash": "778817532e6238b05e3b4e692e89a9ae095af29c3a0fb7ffa4c0e4a54742aeff",
+    "limits": "单次公开界面观察。无法由此确定后台实现或因果机制。",
+    "observedAt": "2026-12-03T11:32:39.026Z",
+    "plan": {
+      "kind": "unsupported",
+      "reason": "公开页面控件与当前任务类型未匹配。支持分页、带引号关键词的搜索、带引号链接名的导航。",
+      "steps": []
+    },
+    "question": "首页的下一页如何翻页，内容有变化吗？",
+    "reason": "公开页面控件与当前任务类型未匹配。支持分页、带引号关键词的搜索、带引号链接名的导航。"
+  },
+  "input": {
+    "feature": "首页的下一页如何翻页，内容有变化吗？",
+    "receipts": {},
+    "skill": "reverse-engineer-anything",
+    "url": "https://news.ycombinator.com/news"
+  },
+  "result": {
+    "field": "observation",
+    "status": "incomplete"
+  },
+  "trace": [
+    "Branch_Skill",
+    "Service_Discover",
+    "Service_Plan",
+    "Service_Observe",
+    "Service_Compare",
+    "Check_InvestigateArtifact",
+    "Check_InvestigateScope",
+    "Check_InvestigateObserved",
+    "Set_MissingInvestigateObserved",
+    "Stop_End"
+  ]
+}
