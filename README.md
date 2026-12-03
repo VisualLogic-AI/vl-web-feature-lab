@@ -13,17 +13,27 @@ cargo run --locked -- https://docs.python.org/3.14/tutorial/appetite.html '教�
 cargo run --locked -- https://docs.python.org/3.14/tutorial/appetite.html '搜索“zipfile”，能找到对应的模块文档吗？'
 ```
 
-默认在标准输出生成 JSON。分页问题会查找页面声明的下一页关系或可见的翻页文字。搜索问题需用引号标出关键词，并有可见的 GET 搜索表单；验证要求页面新增与关键词匹配的结果链接。定向导航支持如“打开「Contents」”的请求，使用可见的同名站内链接。匹配不了的目标会返回 `incomplete`。运行时网络或控件错误由进程以非零状态报告。适用范围为单项公开界面行为，复杂多步问题应拆开验证。
+默认在标准输出生成 JSON。当前执行器把问题拆成子目标，每轮读取新的页面状态，只选择一个动作。它可以组合站内搜索、沿本轮搜索结果进入详情页、翻页、回退、查看具名页签或折叠区、编辑草稿、检验统计、刷新并比较恢复状态。搜索、具名导航可以用引号给出关键词或标签。可以只给出关心的性质，例如“这个编辑器怎么算词数和字符数？然后刷新，编辑内容和统计还能恢复吗？”；实验文本及后续对照由规划器选择。
 
-## DAG 与执行
+## DAG 与决策记录
 
-`main.workflow.json` 是入口，`WebFeatureLab.vflow` 是 VisualLogic 工作流包。网站分支依次执行 Discover、Plan、Observe、Compare，再检查证据字段。Plan 根据问题类型和当次页面观察选择控件，站点 URL 和选择器均无需预写到工作流中。当前规划器使用有限规则，不调用大模型。报告的 `oracle` 字段表示本次浏览器行为断言；与独立真值的对照单独记录在评分文件。
+`main.workflow.json` 和 `WebFeatureLab.vflow` 提供相同的有向无环图。Discover 解析目标。每一轮 Decide、Check、Act 根据最新页面和前面各步记录选择动作或结束，最多 12 步。Compare 汇总已回答的子目标、失败观察和推断范围。计数实验根据幸存的候选解释，优先选择能区分它们的输入。刷新出现差异时，规划器恢复草稿、延迟后重试；首次刷新成功则跳过该分支。一次否定结果也能回答功能问题，见每步的 pass、preserved 和前后快照。站内搜索可以先找搜索入口，再根据实际新增的链接访问详情。
 
-Rust CLI 解释本图用到的 VL 节点子集，调用随仓库提供的浏览器测试适配器。已使用正式 VL Workflow Engine 验证工作流并重跑翻页案例。导入包后，宿主需提供 Discover、Plan、Observe、Compare 四项同会话服务；绑定示例见 `tests/native.cjs`。公开仓库包含独立复跑所需项目源码，平台私有引擎无需下载。
+Rust CLI 解释本图用到的 VL 节点子集。浏览器测试适配器提供 Discover、Decide、Act、Compare，同一会话贯穿各轮。可用正式 VL Workflow Engine 运行同一张图并重建包，绑定方式见 `tests/native.cjs`。规划器通过可见控件、有限的行为模型与规则决定动作。遇到无法表示的问题或找不到支持控件时，报告 incomplete。它没有用大模型自由生成浏览器脚本。
 
 另外五条分支保留性能优化、缺陷修复、发布说明、CI 审计和工具设计所需证据的逐项检查。它们接受已有凭据并报告第一个缺项。例如输入文件包含 `{"skill":"rea-bug-fix","receipts":{}}` 时，`cargo run -- --receipts input.json` 会指出缺少 reproduction。`Services/ReaReview.vs` 是随包提供的 VL 服务版本。设计参考 [REA 公开 skill 目录及固定版本](https://github.com/morluto/rea/tree/517e92b26704aee21bc057f46d0b0467d85421f7/.agents/skills)。
 
-## 真实平台试验
+## 多步实测与独立评分
+
+[WordCounter 完整决策记录](examples/wordcounter.json)展示了一次八步调查。四轮编辑区分空格、连字符和逗号的处理。第一次刷新恢复旧文本，工作流据此重新写入最新文本，等待 5 秒并再次刷新；第二次观察到最新文本和统计恢复。这个样本不能确定网站的精确保存周期。
+
+[留出评分](examples/wordcounter-score.json)由另一个全新浏览器会话生成。评分器读取页面 Details 区的两个计数器，调查器读取页面标题区的计数。五组未用过的输入分别核对词数和字符数，各占一分，得到 **7/10**。三组 ASCII 样本的六项预测全部一致；带重音的词数、含 emoji 的词数和字符数出现偏差。独立会话也分别测试了等待 600 毫秒和 5 秒后刷新的表现，刷新两项单列，不计入计数分。重跑命令为 `node tests/holdout.cjs`。网站更新或计时波动会改变结果。
+
+[Python 官方文档多步记录](examples/search-to-detail.json)展示另一个站点上的组合任务。输入“搜索‘zipfile’，然后进入匹配结果”（实际运行使用中文双引号），DAG 提交页面表单，再从现场新增的匹配链接进入模块文档。
+
+### 第一版基线记录
+
+
 
 | 平台及任务 | 观察 |
 | --- | --- |

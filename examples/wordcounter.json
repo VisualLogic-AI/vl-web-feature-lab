@@ -1,0 +1,276 @@
+{
+  "facts": {
+    "artifactHash": "9f4e365654408529c64f67e31a17f3b13061901a605a116810d04c58d69b2e07",
+    "candidateModels": [
+      {
+        "characters": "all",
+        "words": "hyphenated"
+      }
+    ],
+    "goals": [
+      {
+        "kind": "measure",
+        "part": "这个编辑器怎么算词数和字符数？"
+      },
+      {
+        "kind": "reload",
+        "part": "刷新，编辑内容和统计还能恢复吗？"
+      }
+    ],
+    "limits": "只描述本次公开界面与样本范围。",
+    "observation": {
+      "completedGoals": 2
+    },
+    "observedAt": "2026-12-03T11:50:48.696Z",
+    "oracle": "各子目标经界面状态核对。",
+    "question": "这个编辑器怎么算词数和字符数？然后刷新，编辑内容和统计还能恢复吗？",
+    "steps": [
+      {
+        "action": "edit",
+        "after": {
+          "counts": {
+            "characters": 7,
+            "words": 2
+          },
+          "text": "red fox",
+          "title": "WordCounter - Count Words & Correct Writing",
+          "url": "https://wordcounter.net/"
+        },
+        "before": {
+          "counts": {
+            "characters": 0,
+            "words": 0
+          },
+          "text": "",
+          "title": "WordCounter - Count Words & Correct Writing",
+          "url": "https://wordcounter.net/"
+        },
+        "goal": 0,
+        "pass": true,
+        "reason": "建立非空基线，检验编辑是否驱动两个计数。",
+        "text": "red fox"
+      },
+      {
+        "action": "edit",
+        "after": {
+          "counts": {
+            "characters": 9,
+            "words": 2
+          },
+          "text": " red fox ",
+          "title": "WordCounter - Count Words & Correct Writing",
+          "url": "https://wordcounter.net/"
+        },
+        "before": {
+          "counts": {
+            "characters": 7,
+            "words": 2
+          },
+          "text": "red fox",
+          "title": "WordCounter - Count Words & Correct Writing",
+          "url": "https://wordcounter.net/"
+        },
+        "goal": 0,
+        "pass": true,
+        "reason": "剩余 6 种解释，这个输入可排除至少 3 种。",
+        "text": " red fox "
+      },
+      {
+        "action": "edit",
+        "after": {
+          "counts": {
+            "characters": 8,
+            "words": 1
+          },
+          "text": "red-blue",
+          "title": "WordCounter - Count Words & Correct Writing",
+          "url": "https://wordcounter.net/"
+        },
+        "before": {
+          "counts": {
+            "characters": 9,
+            "words": 2
+          },
+          "text": " red fox ",
+          "title": "WordCounter - Count Words & Correct Writing",
+          "url": "https://wordcounter.net/"
+        },
+        "goal": 0,
+        "pass": true,
+        "reason": "剩余 3 种解释，这个输入可排除至少 1 种。",
+        "text": "red-blue"
+      },
+      {
+        "action": "edit",
+        "after": {
+          "counts": {
+            "characters": 8,
+            "words": 2
+          },
+          "text": "red,blue",
+          "title": "WordCounter - Count Words & Correct Writing",
+          "url": "https://wordcounter.net/"
+        },
+        "before": {
+          "counts": {
+            "characters": 8,
+            "words": 1
+          },
+          "text": "red-blue",
+          "title": "WordCounter - Count Words & Correct Writing",
+          "url": "https://wordcounter.net/"
+        },
+        "goal": 0,
+        "pass": true,
+        "reason": "剩余 2 种解释，这个输入可排除至少 1 种。",
+        "text": "red,blue"
+      },
+      {
+        "action": "reload",
+        "after": {
+          "counts": {
+            "characters": 7,
+            "words": 2
+          },
+          "text": "red fox",
+          "title": "WordCounter - Count Words & Correct Writing",
+          "url": "https://wordcounter.net/"
+        },
+        "before": {
+          "counts": {
+            "characters": 8,
+            "words": 2
+          },
+          "text": "red,blue",
+          "title": "WordCounter - Count Words & Correct Writing",
+          "url": "https://wordcounter.net/"
+        },
+        "goal": 1,
+        "pass": false,
+        "preserved": false,
+        "reason": "记录刷新前状态，再从新页面读取相同字段。"
+      },
+      {
+        "action": "restoreDraft",
+        "after": {
+          "counts": {
+            "characters": 8,
+            "words": 2
+          },
+          "text": "red,blue",
+          "title": "WordCounter - Count Words & Correct Writing",
+          "url": "https://wordcounter.net/"
+        },
+        "before": {
+          "counts": {
+            "characters": 7,
+            "words": 2
+          },
+          "text": "red fox",
+          "title": "WordCounter - Count Words & Correct Writing",
+          "url": "https://wordcounter.net/"
+        },
+        "goal": 1,
+        "pass": true,
+        "reason": "首次刷新没有恢复最新文本；重新输入同一文本，再做延迟对照。",
+        "text": "red,blue"
+      },
+      {
+        "action": "settle",
+        "after": {
+          "counts": {
+            "characters": 8,
+            "words": 2
+          },
+          "text": "red,blue",
+          "title": "WordCounter - Count Words & Correct Writing",
+          "url": "https://wordcounter.net/"
+        },
+        "before": {
+          "counts": {
+            "characters": 8,
+            "words": 2
+          },
+          "text": "red,blue",
+          "title": "WordCounter - Count Words & Correct Writing",
+          "url": "https://wordcounter.net/"
+        },
+        "goal": 1,
+        "pass": true,
+        "reason": "为延迟保存留出 5 秒后再测一次。"
+      },
+      {
+        "action": "reload",
+        "after": {
+          "counts": {
+            "characters": 8,
+            "words": 2
+          },
+          "text": "red,blue",
+          "title": "WordCounter - Count Words & Correct Writing",
+          "url": "https://wordcounter.net/"
+        },
+        "before": {
+          "counts": {
+            "characters": 8,
+            "words": 2
+          },
+          "text": "red,blue",
+          "title": "WordCounter - Count Words & Correct Writing",
+          "url": "https://wordcounter.net/"
+        },
+        "goal": 1,
+        "pass": true,
+        "preserved": true,
+        "reason": "记录刷新前状态，再从新页面读取相同字段。"
+      }
+    ]
+  },
+  "input": {
+    "feature": "这个编辑器怎么算词数和字符数？然后刷新，编辑内容和统计还能恢复吗？",
+    "receipts": {},
+    "skill": "reverse-engineer-anything",
+    "url": "https://wordcounter.net/"
+  },
+  "result": {
+    "status": "observed"
+  },
+  "trace": [
+    "Branch_Skill",
+    "Service_Discover",
+    "Service_Decide_01",
+    "Check_Proceed_01",
+    "Service_Act_01",
+    "Service_Decide_02",
+    "Check_Proceed_02",
+    "Service_Act_02",
+    "Service_Decide_03",
+    "Check_Proceed_03",
+    "Service_Act_03",
+    "Service_Decide_04",
+    "Check_Proceed_04",
+    "Service_Act_04",
+    "Service_Decide_05",
+    "Check_Proceed_05",
+    "Service_Act_05",
+    "Service_Decide_06",
+    "Check_Proceed_06",
+    "Service_Act_06",
+    "Service_Decide_07",
+    "Check_Proceed_07",
+    "Service_Act_07",
+    "Service_Decide_08",
+    "Check_Proceed_08",
+    "Service_Act_08",
+    "Service_Decide_09",
+    "Check_Proceed_09",
+    "Service_Compare",
+    "Check_InvestigateArtifact",
+    "Check_InvestigateScope",
+    "Check_InvestigateObserved",
+    "Check_InvestigateOracle",
+    "Check_InvestigateLimits",
+    "Set_Verified",
+    "Stop_End"
+  ]
+}

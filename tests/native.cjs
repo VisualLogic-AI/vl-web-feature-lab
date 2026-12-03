@@ -15,7 +15,7 @@ async function main(){
   try {
     const ctx=await engine.execute(input,{service:{call:async(name,args)=>({data:await adapter.service({service:name,...args})})}});
     assert.equal(ctx.variables.$result.status,'observed');
-    assert.equal(ctx.variables.$facts.observation.after,require('../examples/python-docs.json').facts.observation.after);
+    assert.equal(ctx.variables.$facts.steps.find(s=>s.action==="link").after.url,require('../examples/python-docs.json').facts.observation.after);
   } finally {await adapter.close();}
   const file='Services/ReaReview.vs';
   const files=buildVflowFileMap(workflow,{name:'vl-web-feature-lab',supportFiles:{vl:[{path:file,content:fs.readFileSync(path.join(root,file),'utf8')}]}});
