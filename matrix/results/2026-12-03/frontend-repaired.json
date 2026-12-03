@@ -1,0 +1,84 @@
+{
+  "matrixRunId": "mrun_8748b6b3bcb6772fffb43198",
+  "state": "completed",
+  "graphFileSha256": "cf8be309ee7cfb45ca2d6e523c3d1b6e97fb59c3b18d3ffb5316d03675037caf",
+  "nodes": [
+    {
+      "node": "Tool_ForumOpen",
+      "state": "succeeded"
+    },
+    {
+      "node": "Tool_ForumLink",
+      "state": "succeeded"
+    },
+    {
+      "node": "Tool_ForumClick",
+      "state": "succeeded"
+    },
+    {
+      "node": "Tool_ForumDetails",
+      "state": "succeeded"
+    },
+    {
+      "node": "Tool_WikiOpen",
+      "state": "succeeded"
+    },
+    {
+      "node": "Tool_WikiLink",
+      "state": "succeeded"
+    },
+    {
+      "node": "Tool_WikiClick",
+      "state": "succeeded"
+    },
+    {
+      "node": "Tool_WikiDetails",
+      "state": "succeeded"
+    },
+    {
+      "node": "Set_Compare",
+      "state": "succeeded"
+    },
+    {
+      "node": "Tool_Receipt",
+      "state": "succeeded"
+    }
+  ],
+  "observations": {
+    "discourseLink": true,
+    "discourseTopics": true,
+    "forumClick": [
+      "- Page URL: https://meta.discourse.org/c/support/6",
+      "- Page Title: Product Support - Discourse Meta"
+    ],
+    "forumLink": [
+      "- Page URL: https://meta.discourse.org/categories",
+      "- Page Title: Categories - Discourse Meta",
+      "- link \"Product Support\" [ref=e1] [cursor=pointer]:",
+      "- /url: /c/support/6"
+    ],
+    "revision": [
+      "- Page URL: https://www.mediawiki.org/w/index.php?title=Manual:Extensions&action=history",
+      "- Page Title: Manual:Extensions: Revision history - MediaWiki",
+      "- /url: /w/index.php?title=Manual:Extensions&diff=prev&oldid=8715458",
+      "- /url: /w/index.php?title=Manual:Extensions&oldid=8715458"
+    ],
+    "topic": [
+      "- Page URL: https://meta.discourse.org/c/support/6",
+      "- Page Title: Product Support - Discourse Meta",
+      "- /url: https://meta.discourse.org/t/about-the-product-support-category/389"
+    ],
+    "wikiClick": [
+      "- Page URL: https://www.mediawiki.org/w/index.php?title=Manual:Extensions&action=history",
+      "- Page Title: Manual:Extensions: Revision history - MediaWiki"
+    ],
+    "wikiLink": true,
+    "wikiLinkEvidence": [
+      "- Page URL: https://www.mediawiki.org/wiki/Manual:Extensions",
+      "- Page Title: Manual:Extensions - MediaWiki",
+      "- link \"View history\" [ref=e1] [cursor=pointer]:",
+      "- /url: /w/index.php?title=Manual:Extensions&action=history"
+    ],
+    "wikiRevisions": true
+  }
+}
