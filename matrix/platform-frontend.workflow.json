@@ -1,0 +1,423 @@
+{
+  "version": "4.2",
+  "name": "platform-frontend",
+  "profile": "general",
+  "matrix": {
+    "schema": "matrix.problem-graph.v1"
+  },
+  "registry": {
+    "vars": [
+      "$browser(OBJECT)",
+      "$forumTab(OBJECT)",
+      "$forumLink(OBJECT)",
+      "$forumDetails(OBJECT)",
+      "$wikiTab(OBJECT)",
+      "$wikiLink(OBJECT)",
+      "$wikiDetails(OBJECT)",
+      "$checks(OBJECT)"
+    ],
+    "files": {
+      "inputs": [],
+      "artifacts": [
+        "outputs/vl-platform-dec03/frontend-observed.json"
+      ]
+    },
+    "services": [],
+    "components": []
+  },
+  "steps": [
+    {
+      "id": "Noop_Plan",
+      "children": [
+        "Tool_Browser",
+        "Tool_ForumTab",
+        "Tool_ForumReady",
+        "Tool_ForumLink",
+        "Tool_ForumClick",
+        "Tool_ForumArrived",
+        "Tool_ForumDetails",
+        "Tool_WikiTab",
+        "Tool_WikiReady",
+        "Tool_WikiLink",
+        "Tool_WikiClick",
+        "Tool_WikiArrived",
+        "Tool_WikiDetails",
+        "Set_Compare",
+        "Tool_CloseBrowser",
+        "Tool_Receipt"
+      ],
+      "dependencyJoin": {
+        "schema": "vl.workflow.dependency-join.v1",
+        "dependencies": {
+          "Tool_Browser": [],
+          "Tool_ForumTab": [
+            "Tool_Browser"
+          ],
+          "Tool_ForumReady": [
+            "Tool_ForumTab"
+          ],
+          "Tool_ForumLink": [
+            "Tool_ForumReady"
+          ],
+          "Tool_ForumClick": [
+            "Tool_ForumLink"
+          ],
+          "Tool_ForumArrived": [
+            "Tool_ForumClick"
+          ],
+          "Tool_ForumDetails": [
+            "Tool_ForumArrived"
+          ],
+          "Tool_WikiTab": [
+            "Tool_Browser"
+          ],
+          "Tool_WikiReady": [
+            "Tool_WikiTab"
+          ],
+          "Tool_WikiLink": [
+            "Tool_WikiReady"
+          ],
+          "Tool_WikiClick": [
+            "Tool_WikiLink"
+          ],
+          "Tool_WikiArrived": [
+            "Tool_WikiClick"
+          ],
+          "Tool_WikiDetails": [
+            "Tool_WikiArrived"
+          ],
+          "Set_Compare": [
+            "Tool_ForumDetails",
+            "Tool_WikiDetails"
+          ],
+          "Tool_CloseBrowser": [
+            "Set_Compare"
+          ],
+          "Tool_Receipt": [
+            "Tool_CloseBrowser"
+          ]
+        }
+      },
+      "next": "Stop_End"
+    },
+    {
+      "id": "Tool_Browser",
+      "tool": "browser_launch",
+      "in": {
+        "headless": true
+      },
+      "requires": {
+        "capabilities": [
+          "hand.browser-operate"
+        ],
+        "workspace": "read"
+      },
+      "next": "RETURN",
+      "out": {
+        "$browser": "=_result.result.structuredContent || _result.result"
+      }
+    },
+    {
+      "id": "Tool_ForumTab",
+      "tool": "browser_act",
+      "in": {
+        "action": "open_tab",
+        "browser_id": "=$browser.browser_id",
+        "options": {
+          "url": "https://meta.discourse.org/categories"
+        }
+      },
+      "requires": {
+        "capabilities": [
+          "hand.browser-operate"
+        ],
+        "workspace": "read"
+      },
+      "next": "RETURN",
+      "out": {
+        "$forumTab": "=_result.result.structuredContent || _result.result"
+      }
+    },
+    {
+      "id": "Tool_ForumReady",
+      "tool": "browser_read",
+      "in": {
+        "action": "wait",
+        "page_id": "=$forumTab.page_id",
+        "options": {
+          "target": {
+            "selector": "a[href*=\"/support/6\"]"
+          },
+          "state": "visible"
+        }
+      },
+      "requires": {
+        "capabilities": [
+          "hand.browser-observe"
+        ],
+        "workspace": "read"
+      },
+      "next": "RETURN"
+    },
+    {
+      "id": "Tool_ForumLink",
+      "tool": "browser_read",
+      "in": {
+        "action": "dom",
+        "page_id": "=$forumTab.page_id",
+        "options": {
+          "target": {
+            "selector": "a[href*=\"/support/6\"]"
+          }
+        }
+      },
+      "requires": {
+        "capabilities": [
+          "hand.browser-observe"
+        ],
+        "workspace": "read"
+      },
+      "next": "RETURN",
+      "out": {
+        "$forumLink": "=_result.result.structuredContent || _result.result"
+      }
+    },
+    {
+      "id": "Tool_ForumClick",
+      "tool": "browser_act",
+      "in": {
+        "action": "click",
+        "page_id": "=$forumTab.page_id",
+        "options": {
+          "target": {
+            "selector": "a[href*=\"/support/6\"]"
+          }
+        }
+      },
+      "requires": {
+        "capabilities": [
+          "hand.browser-operate"
+        ],
+        "workspace": "read"
+      },
+      "next": "RETURN"
+    },
+    {
+      "id": "Tool_ForumArrived",
+      "tool": "browser_read",
+      "in": {
+        "action": "wait",
+        "page_id": "=$forumTab.page_id",
+        "options": {
+          "target": {
+            "selector": ".topic-list"
+          },
+          "state": "visible"
+        }
+      },
+      "requires": {
+        "capabilities": [
+          "hand.browser-observe"
+        ],
+        "workspace": "read"
+      },
+      "next": "RETURN"
+    },
+    {
+      "id": "Tool_ForumDetails",
+      "tool": "browser_read",
+      "in": {
+        "action": "dom",
+        "page_id": "=$forumTab.page_id",
+        "options": {
+          "target": {
+            "selector": ".topic-list"
+          }
+        }
+      },
+      "requires": {
+        "capabilities": [
+          "hand.browser-observe"
+        ],
+        "workspace": "read"
+      },
+      "next": "RETURN",
+      "out": {
+        "$forumDetails": "=_result.result.structuredContent || _result.result"
+      }
+    },
+    {
+      "id": "Tool_WikiTab",
+      "tool": "browser_act",
+      "in": {
+        "action": "open_tab",
+        "browser_id": "=$browser.browser_id",
+        "options": {
+          "url": "https://www.mediawiki.org/wiki/Manual:Extensions"
+        }
+      },
+      "requires": {
+        "capabilities": [
+          "hand.browser-operate"
+        ],
+        "workspace": "read"
+      },
+      "next": "RETURN",
+      "out": {
+        "$wikiTab": "=_result.result.structuredContent || _result.result"
+      }
+    },
+    {
+      "id": "Tool_WikiReady",
+      "tool": "browser_read",
+      "in": {
+        "action": "wait",
+        "page_id": "=$wikiTab.page_id",
+        "options": {
+          "target": {
+            "selector": "#ca-history a"
+          },
+          "state": "visible"
+        }
+      },
+      "requires": {
+        "capabilities": [
+          "hand.browser-observe"
+        ],
+        "workspace": "read"
+      },
+      "next": "RETURN"
+    },
+    {
+      "id": "Tool_WikiLink",
+      "tool": "browser_read",
+      "in": {
+        "action": "dom",
+        "page_id": "=$wikiTab.page_id",
+        "options": {
+          "target": {
+            "selector": "#ca-history a"
+          }
+        }
+      },
+      "requires": {
+        "capabilities": [
+          "hand.browser-observe"
+        ],
+        "workspace": "read"
+      },
+      "next": "RETURN",
+      "out": {
+        "$wikiLink": "=_result.result.structuredContent || _result.result"
+      }
+    },
+    {
+      "id": "Tool_WikiClick",
+      "tool": "browser_act",
+      "in": {
+        "action": "click",
+        "page_id": "=$wikiTab.page_id",
+        "options": {
+          "target": {
+            "selector": "#ca-history a"
+          }
+        }
+      },
+      "requires": {
+        "capabilities": [
+          "hand.browser-operate"
+        ],
+        "workspace": "read"
+      },
+      "next": "RETURN"
+    },
+    {
+      "id": "Tool_WikiArrived",
+      "tool": "browser_read",
+      "in": {
+        "action": "wait",
+        "page_id": "=$wikiTab.page_id",
+        "options": {
+          "target": {
+            "selector": "#pagehistory"
+          },
+          "state": "visible"
+        }
+      },
+      "requires": {
+        "capabilities": [
+          "hand.browser-observe"
+        ],
+        "workspace": "read"
+      },
+      "next": "RETURN"
+    },
+    {
+      "id": "Tool_WikiDetails",
+      "tool": "browser_read",
+      "in": {
+        "action": "dom",
+        "page_id": "=$wikiTab.page_id",
+        "options": {
+          "target": {
+            "selector": "#pagehistory"
+          }
+        }
+      },
+      "requires": {
+        "capabilities": [
+          "hand.browser-observe"
+        ],
+        "workspace": "read"
+      },
+      "next": "RETURN",
+      "out": {
+        "$wikiDetails": "=_result.result.structuredContent || _result.result"
+      }
+    },
+    {
+      "id": "Set_Compare",
+      "target": "$checks",
+      "value": {
+        "forumEntry": "=$forumLink.elements.length > 0 && $forumLink.elements[0].text.trim().length > 0",
+        "forumDestination": "=$forumDetails.elements.length > 0 && $forumDetails.elements[0].text.trim().length > 0",
+        "wikiEntry": "=$wikiLink.elements.length > 0 && $wikiLink.elements[0].text.trim().length > 0",
+        "wikiDestination": "=$wikiDetails.elements.length > 0 && $wikiDetails.elements[0].text.trim().length > 0"
+      },
+      "next": "RETURN"
+    },
+    {
+      "id": "Tool_CloseBrowser",
+      "tool": "browser_close",
+      "in": {
+        "browser_id": "=$browser.browser_id"
+      },
+      "requires": {
+        "capabilities": [
+          "hand.browser-operate"
+        ],
+        "workspace": "read"
+      },
+      "next": "RETURN"
+    },
+    {
+      "id": "Tool_Receipt",
+      "tool": "write_file",
+      "in": {
+        "path": "outputs/vl-platform-dec03/frontend-observed.json",
+        "content": "=JSON.stringify($checks)"
+      },
+      "requires": {
+        "capabilities": [
+          "hand.file-write"
+        ],
+        "workspace": "write"
+      },
+      "next": "RETURN",
+      "acceptance": true
+    },
+    {
+      "id": "Stop_End"
+    }
+  ]
+}
