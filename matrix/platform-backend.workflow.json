@@ -1,0 +1,177 @@
+{
+  "version": "4.2",
+  "name": "platform-backend",
+  "profile": "general",
+  "matrix": {
+    "schema": "matrix.problem-graph.v1"
+  },
+  "registry": {
+    "vars": [
+      "$cats(OBJECT)",
+      "$category(OBJECT)",
+      "$info(OBJECT)",
+      "$revision(OBJECT)",
+      "$checks(OBJECT)"
+    ],
+    "files": {
+      "inputs": [],
+      "artifacts": [
+        "outputs/vl-platform-dec03/backend-observed.json"
+      ]
+    },
+    "services": [],
+    "components": []
+  },
+  "steps": [
+    {
+      "id": "Noop_Plan",
+      "children": [
+        "Tool_Categories",
+        "Tool_CategoryDetail",
+        "Tool_ArticleIdentity",
+        "Tool_LatestRevision",
+        "Set_Compare",
+        "Tool_Receipt"
+      ],
+      "dependencyJoin": {
+        "schema": "vl.workflow.dependency-join.v1",
+        "dependencies": {
+          "Tool_Categories": [],
+          "Tool_CategoryDetail": [
+            "Tool_Categories"
+          ],
+          "Tool_ArticleIdentity": [],
+          "Tool_LatestRevision": [
+            "Tool_ArticleIdentity"
+          ],
+          "Set_Compare": [
+            "Tool_CategoryDetail",
+            "Tool_LatestRevision"
+          ],
+          "Tool_Receipt": [
+            "Set_Compare"
+          ]
+        }
+      },
+      "next": "Stop_End"
+    },
+    {
+      "id": "Tool_Categories",
+      "tool": "http_request",
+      "in": {
+        "url": "https://meta.discourse.org/categories.json",
+        "method": "GET",
+        "response": {
+          "format": "json",
+          "max_bytes": 524288
+        }
+      },
+      "requires": {
+        "capabilities": [
+          "hand.network"
+        ],
+        "workspace": "read"
+      },
+      "next": "RETURN",
+      "out": {
+        "$cats": "=_result.result.structuredContent || _result.result"
+      }
+    },
+    {
+      "id": "Tool_CategoryDetail",
+      "tool": "http_request",
+      "in": {
+        "url": "=\"https://meta.discourse.org/c/\"+$cats.body.json.category_list.categories.find(c=>c.slug===\"support\").id+\"/show.json\"",
+        "method": "GET",
+        "response": {
+          "format": "json",
+          "max_bytes": 524288
+        }
+      },
+      "requires": {
+        "capabilities": [
+          "hand.network"
+        ],
+        "workspace": "read"
+      },
+      "next": "RETURN",
+      "out": {
+        "$category": "=_result.result.structuredContent || _result.result"
+      }
+    },
+    {
+      "id": "Tool_ArticleIdentity",
+      "tool": "http_request",
+      "in": {
+        "url": "https://www.mediawiki.org/w/api.php?action=query&format=json&formatversion=2&prop=info&titles=Manual%3AExtensions",
+        "method": "GET",
+        "response": {
+          "format": "json",
+          "max_bytes": 524288
+        }
+      },
+      "requires": {
+        "capabilities": [
+          "hand.network"
+        ],
+        "workspace": "read"
+      },
+      "next": "RETURN",
+      "out": {
+        "$info": "=_result.result.structuredContent || _result.result"
+      }
+    },
+    {
+      "id": "Tool_LatestRevision",
+      "tool": "http_request",
+      "in": {
+        "url": "=\"https://www.mediawiki.org/w/api.php?action=query&format=json&formatversion=2&prop=revisions&rvprop=ids&pageids=\"+$info.body.json.query.pages[0].pageid",
+        "method": "GET",
+        "response": {
+          "format": "json",
+          "max_bytes": 524288
+        }
+      },
+      "requires": {
+        "capabilities": [
+          "hand.network"
+        ],
+        "workspace": "read"
+      },
+      "next": "RETURN",
+      "out": {
+        "$revision": "=_result.result.structuredContent || _result.result"
+      }
+    },
+    {
+      "id": "Set_Compare",
+      "target": "$checks",
+      "value": {
+        "discourseList": "=$cats.status === 200 && $cats.body.json.category_list.categories.some(c=>c.slug===\"support\")",
+        "discourseDetail": "=$category.status === 200 && $category.body.json.category.id === $cats.body.json.category_list.categories.find(c=>c.slug===\"support\").id && $category.body.json.category.slug === \"support\"",
+        "wikiTitle": "=$info.status === 200 && $info.body.json.query.pages[0].title === \"Manual:Extensions\" && $info.body.json.query.pages[0].ns === 100",
+        "wikiRevision": "=$revision.status === 200 && $revision.body.json.query.pages[0].pageid === $info.body.json.query.pages[0].pageid && $revision.body.json.query.pages[0].revisions[0].revid === $info.body.json.query.pages[0].lastrevid"
+      },
+      "next": "RETURN"
+    },
+    {
+      "id": "Tool_Receipt",
+      "tool": "write_file",
+      "in": {
+        "path": "outputs/vl-platform-dec03/backend-observed.json",
+        "content": "=JSON.stringify($checks)"
+      },
+      "requires": {
+        "capabilities": [
+          "hand.file-write"
+        ],
+        "workspace": "write"
+      },
+      "next": "RETURN",
+      "acceptance": true
+    },
+    {
+      "id": "Stop_End"
+    }
+  ]
+}
