@@ -1,0 +1,8 @@
+### Page
+- Page URL: https://meta.discourse.org/categories
+- Page Title: Categories - Discourse Meta
+- Console: 195 errors, 0 warnings
+### Snapshot
+```yaml
+
+```

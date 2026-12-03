@@ -57,101 +57,120 @@
     },
     {
       "id": "Tool_Categories",
-      "tool": "http_request",
-      "in": {
-        "url": "https://meta.discourse.org/categories.json",
-        "method": "GET",
-        "response": {
-          "format": "json",
-          "max_bytes": 524288
-        }
-      },
+      "tool": "external_mcp",
       "requires": {
         "capabilities": [
-          "hand.network"
+          "hand.extension"
         ],
         "workspace": "read"
       },
-      "next": "RETURN",
+      "in": {
+        "server": "vl-discourse-get",
+        "action": "call_tool",
+        "tool": "api_call",
+        "arguments": {
+          "endpoint": "listCategories"
+        }
+      },
       "out": {
-        "$cats": "=_result.result.structuredContent || _result.result"
-      }
+        "$cats": "=JSON.parse(_result.result.structuredContent.result.content[0].text)"
+      },
+      "next": "RETURN"
     },
     {
       "id": "Tool_CategoryDetail",
-      "tool": "http_request",
-      "in": {
-        "url": "=\"https://meta.discourse.org/c/\"+$cats.body.json.category_list.categories.find(c=>c.slug===\"support\").id+\"/show.json\"",
-        "method": "GET",
-        "response": {
-          "format": "json",
-          "max_bytes": 524288
-        }
-      },
+      "tool": "external_mcp",
       "requires": {
         "capabilities": [
-          "hand.network"
+          "hand.extension"
         ],
         "workspace": "read"
       },
-      "next": "RETURN",
+      "in": {
+        "server": "vl-discourse-get",
+        "action": "call_tool",
+        "tool": "api_call",
+        "arguments": {
+          "endpoint": "readCategory",
+          "path_params": {
+            "id": "=String($cats.category_list.categories.find(c=>c.slug===\"support\").id)"
+          }
+        }
+      },
       "out": {
-        "$category": "=_result.result.structuredContent || _result.result"
-      }
+        "$category": "=JSON.parse(_result.result.structuredContent.result.content[0].text)"
+      },
+      "next": "RETURN"
     },
     {
       "id": "Tool_ArticleIdentity",
-      "tool": "http_request",
-      "in": {
-        "url": "https://www.mediawiki.org/w/api.php?action=query&format=json&formatversion=2&prop=info&titles=Manual%3AExtensions",
-        "method": "GET",
-        "response": {
-          "format": "json",
-          "max_bytes": 524288
-        }
-      },
+      "tool": "external_mcp",
       "requires": {
         "capabilities": [
-          "hand.network"
+          "hand.extension"
         ],
         "workspace": "read"
       },
-      "next": "RETURN",
+      "in": {
+        "server": "vl-mediawiki-get",
+        "action": "call_tool",
+        "tool": "api_call",
+        "arguments": {
+          "endpoint": "queryPages",
+          "query_params": {
+            "action": "query",
+            "format": "json",
+            "formatversion": "2",
+            "prop": "info",
+            "titles": "Manual:Extensions"
+          },
+          "header_params": {
+            "User-Agent": "VLWebFeatureLab/1.0 (https://github.com/VisualLogic-AI/vl-web-feature-lab; public read-only verification)"
+          }
+        }
+      },
       "out": {
-        "$info": "=_result.result.structuredContent || _result.result"
-      }
+        "$info": "=JSON.parse(_result.result.structuredContent.result.content[0].text)"
+      },
+      "next": "RETURN"
     },
     {
       "id": "Tool_LatestRevision",
-      "tool": "http_request",
-      "in": {
-        "url": "=\"https://www.mediawiki.org/w/api.php?action=query&format=json&formatversion=2&prop=revisions&rvprop=ids&pageids=\"+$info.body.json.query.pages[0].pageid",
-        "method": "GET",
-        "response": {
-          "format": "json",
-          "max_bytes": 524288
-        }
-      },
+      "tool": "external_mcp",
       "requires": {
         "capabilities": [
-          "hand.network"
+          "hand.extension"
         ],
         "workspace": "read"
       },
-      "next": "RETURN",
+      "in": {
+        "server": "vl-mediawiki-get",
+        "action": "call_tool",
+        "tool": "api_call",
+        "arguments": {
+          "endpoint": "queryPages",
+          "query_params": {
+            "action": "query",
+            "format": "json",
+            "formatversion": "2",
+            "prop": "revisions",
+            "rvprop": "ids",
+            "pageids": "=String($info.query.pages[0].pageid)"
+          },
+          "header_params": {
+            "User-Agent": "VLWebFeatureLab/1.0 (https://github.com/VisualLogic-AI/vl-web-feature-lab; public read-only verification)"
+          }
+        }
+      },
       "out": {
-        "$revision": "=_result.result.structuredContent || _result.result"
-      }
+        "$revision": "=JSON.parse(_result.result.structuredContent.result.content[0].text)"
+      },
+      "next": "RETURN"
     },
     {
       "id": "Set_Compare",
       "target": "$checks",
-      "value": {
-        "discourseList": "=$cats.status === 200 && $cats.body.json.category_list.categories.some(c=>c.slug===\"support\")",
-        "discourseDetail": "=$category.status === 200 && $category.body.json.category.id === $cats.body.json.category_list.categories.find(c=>c.slug===\"support\").id && $category.body.json.category.slug === \"support\"",
-        "wikiTitle": "=$info.status === 200 && $info.body.json.query.pages[0].title === \"Manual:Extensions\" && $info.body.json.query.pages[0].ns === 100",
-        "wikiRevision": "=$revision.status === 200 && $revision.body.json.query.pages[0].pageid === $info.body.json.query.pages[0].pageid && $revision.body.json.query.pages[0].revisions[0].revid === $info.body.json.query.pages[0].lastrevid"
-      },
+      "value": "=({discourseList:($cats.category_list.categories.some(c=>c.slug===\"support\")),discourseDetail:($category.category.id === $cats.category_list.categories.find(c=>c.slug===\"support\").id && $category.category.slug === \"support\"),wikiTitle:($info.query.pages[0].title === \"Manual:Extensions\" && $info.query.pages[0].ns === 100),wikiRevision:($revision.query.pages[0].pageid === $info.query.pages[0].pageid && $revision.query.pages[0].revisions[0].revid === $info.query.pages[0].lastrevid),categoryId:($category.category.id),pageId:($info.query.pages[0].pageid),latestRevision:($revision.query.pages[0].revisions[0].revid)})",
       "next": "RETURN"
     },
     {

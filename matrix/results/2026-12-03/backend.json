@@ -1,0 +1,40 @@
+{
+  "matrixRunId": "mrun_c6b42b0a2b244b8bf68f316b",
+  "state": "completed",
+  "graphFileSha256": "df6a6684648c62e85d0667e851a193f29095f7dcc60bcf0fcf12cd648f28af50",
+  "nodes": [
+    {
+      "node": "Tool_Categories",
+      "state": "succeeded"
+    },
+    {
+      "node": "Tool_ArticleIdentity",
+      "state": "succeeded"
+    },
+    {
+      "node": "Tool_LatestRevision",
+      "state": "succeeded"
+    },
+    {
+      "node": "Tool_CategoryDetail",
+      "state": "succeeded"
+    },
+    {
+      "node": "Set_Compare",
+      "state": "succeeded"
+    },
+    {
+      "node": "Tool_Receipt",
+      "state": "succeeded"
+    }
+  ],
+  "observations": {
+    "categoryId": 6,
+    "discourseDetail": true,
+    "discourseList": true,
+    "latestRevision": 8715458,
+    "pageId": 11853,
+    "wikiRevision": true,
+    "wikiTitle": true
+  }
+}

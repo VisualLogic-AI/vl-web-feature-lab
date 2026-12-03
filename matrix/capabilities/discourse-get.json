@@ -1,0 +1,45 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "meta.discourse.org public read operations",
+    "version": "1"
+  },
+  "servers": [
+    {
+      "url": "https://meta.discourse.org"
+    }
+  ],
+  "paths": {
+    "/categories.json": {
+      "get": {
+        "operationId": "listCategories",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Public response"
+          }
+        }
+      }
+    },
+    "/c/{id}/show.json": {
+      "get": {
+        "operationId": "readCategory",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Public response"
+          }
+        }
+      }
+    }
+  }
+}

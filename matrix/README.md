@@ -1,16 +1,19 @@
-# Matrix 原生 VL 前后台验证
+# Matrix 全 VL 前后台验证
 
-这两个 Workflow Spec 4.2 文件可分别绑定到 Matrix 任务的 unified plan。所有实验步骤、依赖、断言和结果写入都在 VL 图中声明，使用设备上现有的 Matrix Hand 工具。本目录的两个入口运行时不调用仓库里的浏览器适配器、Rust CLI 或模型。
+2026-12-03，同一个 Matrix 项目在 Mac 的 Hand 上执行了两张 VL 4.2 图。每个平台前台、后台各两项检查，每项占该维度 50 分。分数衡量本次指定功能的实测覆盖与吻合度。
 
-| 平台 | 前台流程 | 后台流程 |
-| --- | --- | --- |
-| [Discourse](https://github.com/discourse/discourse) | 在分类页找到 Support 的可见入口，点击并检查主题列表 | 从 categories.json 发现 Support 的 ID，再按 ID 请求分类详情，比较 ID 与 slug |
-| [MediaWiki](https://github.com/wikimedia/mediawiki) | 打开 Manual:Extensions，找到历史入口，点击并检查修订列表 | 先查标题、命名空间、pageid 和 lastrevid，再按 pageid 请求修订并比对 ID |
+| 平台 | 前台 | 后台公开 GET | 实际观察 |
+| --- | ---: | ---: | --- |
+| Discourse Meta | 0/2 · 0 分 | 2/2 · 100 分 | 浏览器打开了分类页，未找到可操作的 Support 链接和主题。分类 API 列出了 Support，按列表返回的 ID 6 查询详情后，ID 和 slug 均吻合。 |
+| MediaWiki.org | 2/2 · 100 分 | 2/2 · 100 分 | 从 Manual:Extensions 点击 View history，首条历史记录含修订与差异链接。页面查询返回命名空间 100、pageid 11853。按 pageid 获取的最新修订 8715458，与页面信息和浏览器首条修订相符。 |
+| 合计 | **2/4 · 50 分** | **4/4 · 100 分** | 两站等权。 |
 
-[前台图](platform-frontend.workflow.json)与[后台图](platform-backend.workflow.json)各有四项布尔断言，每个平台各两项。每个维度全部执行时，分数为通过项数除以四再乘以 100。前台用实际浏览器操作，后台只覆盖公开读取契约。站点可在两次请求之间产生新修订，需要结合现场证据解释差异。
+Discourse 的独立浏览器复核取得分类页 URL 和标题，控制台记录 195 个错误，可访问性快照为空。该轮使用限定两站来源的隔离浏览器。现有证据无法确定页面未渲染的具体原因。[分类页快照](results/2026-12-03/discourse-categories.txt)
 
-## 运行证据
+## 工作流与复核
 
-2026-12-03，Matrix 在设备上实际运行两个图。两者均完成资源绑定。前台在申请独立浏览器时被设备权限拒绝，后台在首批 HTTP 读取时被拒绝。实际取证项为前台 0/4、后台 0/4，两项得分均为 N/A。资源目录列出能力和运行时许可是两次独立检查。
+- [前台 VL](platform-frontend.workflow.json) 串行打开两个网站，通过局部快照查找入口，执行点击，再检查目标页面。结果记录落点、链接与错误。Matrix 的节点执行状态与业务断言分别记录。[前台实测回执](results/2026-12-03/frontend.json)
+- [后台 VL](platform-backend.workflow.json) 在两个站点各执行一条两步查询链。后一步使用前一步现场返回的 ID。MediaWiki 请求携带可识别的项目 User-Agent。[后台实测回执](results/2026-12-03/backend.json)
+- 两图可分别作为 Matrix 任务的 unified plan 绑定运行。所有步骤、依赖、断言与回执写入都在图中声明。设备上的浏览器和 HTTP 传输由 Hand 扩展提供。[安装参数与授权范围](capabilities/README.md)
 
-执行需要当前设备 Hand 对独立浏览器的观察与操作许可、对 meta.discourse.org 和 www.mediawiki.org 的 HTTPS GET 许可，以及对任务工作区输出目录的文件写入权限。输出位于任务工作区的 outputs/vl-platform-dec03。任务设备的运行报告提供每个节点的状态；核对该次运行新写的单项结果之后再计分。
+两份回执保留此次运行 ID、图文件 SHA-256、节点状态和验收观察。结果只覆盖公开分类及文章历史这两条功能链。后台分数衡量公开接口行为，数据库、内部服务及写入路径均不在此次样本中。
