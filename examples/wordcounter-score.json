@@ -1,0 +1,106 @@
+{
+  "url": "https://wordcounter.net/",
+  "observedAt": "2026-12-03T11:51:19.833Z",
+  "source": "Separate Details panel (#word_count, #character_count), fresh browser, five unseen inputs",
+  "model": {
+    "characters": "all",
+    "words": "hyphenated"
+  },
+  "checks": [
+    {
+      "text": "mint pear plum",
+      "expected": {
+        "words": 3,
+        "characters": 14
+      },
+      "actual": {
+        "words": 3,
+        "characters": 14
+      },
+      "words": true,
+      "characters": true
+    },
+    {
+      "text": "one-two,three",
+      "expected": {
+        "words": 2,
+        "characters": 13
+      },
+      "actual": {
+        "words": 2,
+        "characters": 13
+      },
+      "words": true,
+      "characters": true
+    },
+    {
+      "text": "  pink  sky  ",
+      "expected": {
+        "words": 2,
+        "characters": 13
+      },
+      "actual": {
+        "words": 2,
+        "characters": 13
+      },
+      "words": true,
+      "characters": true
+    },
+    {
+      "text": "café déjà",
+      "expected": {
+        "words": 3,
+        "characters": 9
+      },
+      "actual": {
+        "words": 2,
+        "characters": 9
+      },
+      "words": false,
+      "characters": true
+    },
+    {
+      "text": "a😀b",
+      "expected": {
+        "words": 2,
+        "characters": 3
+      },
+      "actual": {
+        "words": 1,
+        "characters": 4
+      },
+      "words": false,
+      "characters": false
+    }
+  ],
+  "points": 7,
+  "possible": 10,
+  "reloads": [
+    {
+      "delay": 600,
+      "input": "fresh saved draft 600",
+      "restored": "mint pear plum",
+      "before": {
+        "words": 4,
+        "characters": 21
+      },
+      "after": {
+        "words": 3,
+        "characters": 14
+      }
+    },
+    {
+      "delay": 5000,
+      "input": "fresh saved draft 5000",
+      "restored": "fresh saved draft 5000",
+      "before": {
+        "words": 4,
+        "characters": 22
+      },
+      "after": {
+        "words": 4,
+        "characters": 22
+      }
+    }
+  ]
+}

@@ -54,11 +54,11 @@
       "out": {
         "$facts": "=_result"
       },
-      "next": "Service_Plan"
+      "next": "Service_Decide_01"
     },
     {
-      "id": "Service_Plan",
-      "serviceId": "Plan",
+      "id": "Service_Decide_01",
+      "serviceId": "Decide",
       "in": {
         "url": "=url",
         "feature": "=feature",
@@ -67,11 +67,369 @@
       "out": {
         "$facts": "=_result"
       },
-      "next": "Service_Observe"
+      "next": "Check_Proceed_01"
     },
     {
-      "id": "Service_Observe",
-      "serviceId": "Observe",
+      "id": "Check_Proceed_01",
+      "condition": "=$facts.actionKind != null && $facts.actionKind != \"\"",
+      "if_true": "Service_Act_01",
+      "if_false": "Service_Compare"
+    },
+    {
+      "id": "Service_Act_01",
+      "serviceId": "Act",
+      "in": {
+        "url": "=url",
+        "feature": "=feature",
+        "previous": "=$facts"
+      },
+      "out": {
+        "$facts": "=_result"
+      },
+      "next": "Service_Decide_02"
+    },
+    {
+      "id": "Service_Decide_02",
+      "serviceId": "Decide",
+      "in": {
+        "url": "=url",
+        "feature": "=feature",
+        "previous": "=$facts"
+      },
+      "out": {
+        "$facts": "=_result"
+      },
+      "next": "Check_Proceed_02"
+    },
+    {
+      "id": "Check_Proceed_02",
+      "condition": "=$facts.actionKind != null && $facts.actionKind != \"\"",
+      "if_true": "Service_Act_02",
+      "if_false": "Service_Compare"
+    },
+    {
+      "id": "Service_Act_02",
+      "serviceId": "Act",
+      "in": {
+        "url": "=url",
+        "feature": "=feature",
+        "previous": "=$facts"
+      },
+      "out": {
+        "$facts": "=_result"
+      },
+      "next": "Service_Decide_03"
+    },
+    {
+      "id": "Service_Decide_03",
+      "serviceId": "Decide",
+      "in": {
+        "url": "=url",
+        "feature": "=feature",
+        "previous": "=$facts"
+      },
+      "out": {
+        "$facts": "=_result"
+      },
+      "next": "Check_Proceed_03"
+    },
+    {
+      "id": "Check_Proceed_03",
+      "condition": "=$facts.actionKind != null && $facts.actionKind != \"\"",
+      "if_true": "Service_Act_03",
+      "if_false": "Service_Compare"
+    },
+    {
+      "id": "Service_Act_03",
+      "serviceId": "Act",
+      "in": {
+        "url": "=url",
+        "feature": "=feature",
+        "previous": "=$facts"
+      },
+      "out": {
+        "$facts": "=_result"
+      },
+      "next": "Service_Decide_04"
+    },
+    {
+      "id": "Service_Decide_04",
+      "serviceId": "Decide",
+      "in": {
+        "url": "=url",
+        "feature": "=feature",
+        "previous": "=$facts"
+      },
+      "out": {
+        "$facts": "=_result"
+      },
+      "next": "Check_Proceed_04"
+    },
+    {
+      "id": "Check_Proceed_04",
+      "condition": "=$facts.actionKind != null && $facts.actionKind != \"\"",
+      "if_true": "Service_Act_04",
+      "if_false": "Service_Compare"
+    },
+    {
+      "id": "Service_Act_04",
+      "serviceId": "Act",
+      "in": {
+        "url": "=url",
+        "feature": "=feature",
+        "previous": "=$facts"
+      },
+      "out": {
+        "$facts": "=_result"
+      },
+      "next": "Service_Decide_05"
+    },
+    {
+      "id": "Service_Decide_05",
+      "serviceId": "Decide",
+      "in": {
+        "url": "=url",
+        "feature": "=feature",
+        "previous": "=$facts"
+      },
+      "out": {
+        "$facts": "=_result"
+      },
+      "next": "Check_Proceed_05"
+    },
+    {
+      "id": "Check_Proceed_05",
+      "condition": "=$facts.actionKind != null && $facts.actionKind != \"\"",
+      "if_true": "Service_Act_05",
+      "if_false": "Service_Compare"
+    },
+    {
+      "id": "Service_Act_05",
+      "serviceId": "Act",
+      "in": {
+        "url": "=url",
+        "feature": "=feature",
+        "previous": "=$facts"
+      },
+      "out": {
+        "$facts": "=_result"
+      },
+      "next": "Service_Decide_06"
+    },
+    {
+      "id": "Service_Decide_06",
+      "serviceId": "Decide",
+      "in": {
+        "url": "=url",
+        "feature": "=feature",
+        "previous": "=$facts"
+      },
+      "out": {
+        "$facts": "=_result"
+      },
+      "next": "Check_Proceed_06"
+    },
+    {
+      "id": "Check_Proceed_06",
+      "condition": "=$facts.actionKind != null && $facts.actionKind != \"\"",
+      "if_true": "Service_Act_06",
+      "if_false": "Service_Compare"
+    },
+    {
+      "id": "Service_Act_06",
+      "serviceId": "Act",
+      "in": {
+        "url": "=url",
+        "feature": "=feature",
+        "previous": "=$facts"
+      },
+      "out": {
+        "$facts": "=_result"
+      },
+      "next": "Service_Decide_07"
+    },
+    {
+      "id": "Service_Decide_07",
+      "serviceId": "Decide",
+      "in": {
+        "url": "=url",
+        "feature": "=feature",
+        "previous": "=$facts"
+      },
+      "out": {
+        "$facts": "=_result"
+      },
+      "next": "Check_Proceed_07"
+    },
+    {
+      "id": "Check_Proceed_07",
+      "condition": "=$facts.actionKind != null && $facts.actionKind != \"\"",
+      "if_true": "Service_Act_07",
+      "if_false": "Service_Compare"
+    },
+    {
+      "id": "Service_Act_07",
+      "serviceId": "Act",
+      "in": {
+        "url": "=url",
+        "feature": "=feature",
+        "previous": "=$facts"
+      },
+      "out": {
+        "$facts": "=_result"
+      },
+      "next": "Service_Decide_08"
+    },
+    {
+      "id": "Service_Decide_08",
+      "serviceId": "Decide",
+      "in": {
+        "url": "=url",
+        "feature": "=feature",
+        "previous": "=$facts"
+      },
+      "out": {
+        "$facts": "=_result"
+      },
+      "next": "Check_Proceed_08"
+    },
+    {
+      "id": "Check_Proceed_08",
+      "condition": "=$facts.actionKind != null && $facts.actionKind != \"\"",
+      "if_true": "Service_Act_08",
+      "if_false": "Service_Compare"
+    },
+    {
+      "id": "Service_Act_08",
+      "serviceId": "Act",
+      "in": {
+        "url": "=url",
+        "feature": "=feature",
+        "previous": "=$facts"
+      },
+      "out": {
+        "$facts": "=_result"
+      },
+      "next": "Service_Decide_09"
+    },
+    {
+      "id": "Service_Decide_09",
+      "serviceId": "Decide",
+      "in": {
+        "url": "=url",
+        "feature": "=feature",
+        "previous": "=$facts"
+      },
+      "out": {
+        "$facts": "=_result"
+      },
+      "next": "Check_Proceed_09"
+    },
+    {
+      "id": "Check_Proceed_09",
+      "condition": "=$facts.actionKind != null && $facts.actionKind != \"\"",
+      "if_true": "Service_Act_09",
+      "if_false": "Service_Compare"
+    },
+    {
+      "id": "Service_Act_09",
+      "serviceId": "Act",
+      "in": {
+        "url": "=url",
+        "feature": "=feature",
+        "previous": "=$facts"
+      },
+      "out": {
+        "$facts": "=_result"
+      },
+      "next": "Service_Decide_10"
+    },
+    {
+      "id": "Service_Decide_10",
+      "serviceId": "Decide",
+      "in": {
+        "url": "=url",
+        "feature": "=feature",
+        "previous": "=$facts"
+      },
+      "out": {
+        "$facts": "=_result"
+      },
+      "next": "Check_Proceed_10"
+    },
+    {
+      "id": "Check_Proceed_10",
+      "condition": "=$facts.actionKind != null && $facts.actionKind != \"\"",
+      "if_true": "Service_Act_10",
+      "if_false": "Service_Compare"
+    },
+    {
+      "id": "Service_Act_10",
+      "serviceId": "Act",
+      "in": {
+        "url": "=url",
+        "feature": "=feature",
+        "previous": "=$facts"
+      },
+      "out": {
+        "$facts": "=_result"
+      },
+      "next": "Service_Decide_11"
+    },
+    {
+      "id": "Service_Decide_11",
+      "serviceId": "Decide",
+      "in": {
+        "url": "=url",
+        "feature": "=feature",
+        "previous": "=$facts"
+      },
+      "out": {
+        "$facts": "=_result"
+      },
+      "next": "Check_Proceed_11"
+    },
+    {
+      "id": "Check_Proceed_11",
+      "condition": "=$facts.actionKind != null && $facts.actionKind != \"\"",
+      "if_true": "Service_Act_11",
+      "if_false": "Service_Compare"
+    },
+    {
+      "id": "Service_Act_11",
+      "serviceId": "Act",
+      "in": {
+        "url": "=url",
+        "feature": "=feature",
+        "previous": "=$facts"
+      },
+      "out": {
+        "$facts": "=_result"
+      },
+      "next": "Service_Decide_12"
+    },
+    {
+      "id": "Service_Decide_12",
+      "serviceId": "Decide",
+      "in": {
+        "url": "=url",
+        "feature": "=feature",
+        "previous": "=$facts"
+      },
+      "out": {
+        "$facts": "=_result"
+      },
+      "next": "Check_Proceed_12"
+    },
+    {
+      "id": "Check_Proceed_12",
+      "condition": "=$facts.actionKind != null && $facts.actionKind != \"\"",
+      "if_true": "Service_Act_12",
+      "if_false": "Service_Compare"
+    },
+    {
+      "id": "Service_Act_12",
+      "serviceId": "Act",
       "in": {
         "url": "=url",
         "feature": "=feature",

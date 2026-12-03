@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict');
+const {compile,decide}=require('../browser/reason.cjs');
+const state={editor:{text:'sample'},counts:{words:1,characters:6},links:[],search:[]};
+const goal={kind:'reload'};
+const failed={action:'reload',preserved:false,before:{text:'new draft'}};
+assert.equal(decide(goal,state,[],'').kind,'reload');
+assert.equal(decide(goal,state,[failed],'').kind,'restoreDraft');
+assert.equal(decide(goal,state,[failed,{action:'restoreDraft'}],'').kind,'settle');
+assert.equal(decide(goal,state,[failed,{action:'restoreDraft'},{action:'settle'}],'').kind,'reload');
+assert.deepEqual(compile('搜索“topic”，然后进入匹配结果').map(g=>g.kind),['search','followResult']);
+assert.equal(decide({kind:'measure'},state,[],'').kind,undefined);
+assert.equal(decide({kind:'explore',part:'查看Details'}, {...state,panels:[{kind:'disclosure',label:'Details'}]},[],'').kind,'panel');
